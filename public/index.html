@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Upload one file or multiple files with Express and Multer.">
+    <title>Multer File Upload</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">Express + Multer</p>
+        <h1>File upload demo</h1>
+        <p class="intro">Upload a single file or choose several files at once.</p>
+      </header>
+
+      <section class="upload-grid" aria-label="Upload options">
+        <form class="upload-card" data-upload-form action="/upload/single" method="post" enctype="multipart/form-data">
+          <h2>Single file</h2>
+          <label for="single-file">Choose a file</label>
+          <input id="single-file" name="file" type="file" accept=".jpg,.jpeg,.png,.doc,.pdf,.zip" required>
+          <button type="submit">Upload file</button>
+          <p class="result" aria-live="polite"></p>
+        </form>
+
+        <form class="upload-card" data-upload-form action="/upload/multiple" method="post" enctype="multipart/form-data">
+          <h2>Multiple files</h2>
+          <label for="multiple-files">Choose one or more files</label>
+          <input id="multiple-files" name="files" type="file" accept=".jpg,.jpeg,.png,.doc,.pdf,.zip" multiple required>
+          <button type="submit">Upload files</button>
+          <p class="result" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <p class="limits">Allowed: JPG, PNG, DOC, PDF, ZIP · Up to 100 MB per file · Maximum 10 files</p>
+    </main>
+  </body>
+</html>
